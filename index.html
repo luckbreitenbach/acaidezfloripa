@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A1245">
+  <meta name="description" content="Açaí cremoso, natural e montado do seu jeito. Conheça o cardápio Açaí Dez! e peça o seu.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Açaí Dez! — Açaí do seu jeito">
+  <meta property="og:description" content="Açaí cremoso, natural e montado do seu jeito.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1200&q=80">
+  <title>Açaí Dez! — Açaí do seu jeito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Açaí Dez!",
+    "description": "Açaí cremoso, natural e montado do seu jeito.",
+    "servesCuisine": "Açaí",
+    "priceRange": "$$",
+    "url": "https://acaidez.example",
+    "telephone": "+55-00-00000-0000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Endereço da unidade",
+      "addressLocality": "Florianópolis",
+      "addressRegion": "SC",
+      "addressCountry": "BR"
+    },
+    "sameAs": ["https://www.instagram.com/"]
+  }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__brand">Açaí Dez<span>!</span></div>
+    <div class="preloader__cup"><span></span></div>
+  </div>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Açaí Dez! — início">Açaí <span>Dez!</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#monte-o-seu">Monte o seu</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#lojas">Lojas</a>
+        <a href="#contato">Contato</a>
+        <a class="button button--yellow nav-order" href="#monte-o-seu">Peça agora <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero section-dark" aria-labelledby="hero-title">
+      <div class="hero-orb hero-orb--one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--two" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow-dot"></span> Açaí de verdade, sem complicação</p>
+          <h1 id="hero-title">Açaí do <span>seu jeito.</span></h1>
+          <p class="hero-description">Cremoso, fresquinho e pronto pra acompanhar o seu dia.</p>
+          <div class="hero-actions">
+            <a class="button button--yellow magnetic" href="#monte-o-seu">Monte o seu <span aria-hidden="true">↗</span></a>
+            <a class="button button--outline" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note"><span class="leaf-icon" aria-hidden="true">✳</span> Do jeitinho que bate a vontade.</div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-wrap">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1000&q=82" alt="Tigela de açaí com frutas frescas e granola" fetchpriority="high" width="1000" height="1000">
+            <div class="hero-sticker" aria-label="Natural e feito na hora"><span>feito<br>na hora</span><b aria-hidden="true">✳</b></div>
+          </div>
+          <span class="float-fruit float-fruit--berry" aria-hidden="true">●</span>
+          <span class="float-fruit float-fruit--leaf" aria-hidden="true">✿</span>
+          <span class="float-fruit float-fruit--sparkle" aria-hidden="true">✦</span>
+          <span class="hero-caption">Um bowl, mil possibilidades.</span>
+        </div>
+      </div>
+      <div class="hero-bottom container"><span>Fresquinho sempre</span><span aria-hidden="true">↓</span><span>Seu próximo favorito</span></div>
+    </section>
+
+    <section class="marquee" aria-label="Cremoso, natural, do seu jeito e fresquinho">
+      <div class="marquee-track" aria-hidden="true">
+        <span>Cremoso <i>✳</i> Natural <i>✳</i> Do seu jeito <i>✳</i> Fresquinho <i>✳</i></span>
+        <span>Cremoso <i>✳</i> Natural <i>✳</i> Do seu jeito <i>✳</i> Fresquinho <i>✳</i></span>
+      </div>
+    </section>
+
+    <section class="builder section-cream" id="monte-o-seu" aria-labelledby="builder-title">
+      <div class="container builder-layout">
+        <div class="builder-intro reveal">
+          <p class="eyebrow">A sua mistura, as suas regras</p>
+          <h2 id="builder-title">Monte o <span>seu.</span></h2>
+          <p>Escolha a base, capriche nos acompanhamentos e deixe o resto com a gente.</p>
+          <div class="builder-bowl" aria-live="polite" aria-label="Prévia do seu açaí">
+            <div class="bowl-top"><span class="bowl-topping topping-one"></span><span class="bowl-topping topping-two"></span><span class="bowl-topping topping-three"></span><span class="bowl-topping topping-four"></span></div>
+            <div class="bowl-front"></div>
+            <span class="bowl-splash" aria-hidden="true"></span>
+          </div>
+          <p class="bowl-hint">Sua combinação está ficando bonita.</p>
+        </div>
+        <div class="builder-panel reveal">
+          <div class="builder-step">
+            <div class="step-heading"><span class="step-number">A</span><div><h3>Escolha o tamanho</h3><p>O tamanho da sua vontade.</p></div></div>
+            <div class="choice-row" data-choice-group="size">
+              <button class="choice-button" type="button" data-value="Pequeno" data-price="18" aria-pressed="false"><span>Pequeno</span><b>R$ 18</b></button>
+              <button class="choice-button is-selected" type="button" data-value="Médio" data-price="24" aria-pressed="true"><span>Médio</span><b>R$ 24</b></button>
+              <button class="choice-button" type="button" data-value="Grande" data-price="30" aria-pressed="false"><span>Grande</span><b>R$ 30</b></button>
+            </div>
+          </div>
+          <div class="builder-step">
+            <div class="step-heading"><span class="step-number">B</span><div><h3>Escolha a base</h3><p>Comece pelo seu favorito.</p></div></div>
+            <div class="choice-row choice-row--base" data-choice-group="base">
+              <button class="choice-button is-selected" type="button" data-value="Açaí" data-price="0" aria-pressed="true">Açaí</button>
+              <button class="choice-button" type="button" data-value="Açaí com banana" data-price="2" aria-pressed="false">Açaí com banana <b>+ R$ 2</b></button>
+              <button class="choice-button" type="button" data-value="Creme de cupuaçu" data-price="3" aria-pressed="false">Creme de cupuaçu <b>+ R$ 3</b></button>
+            </div>
+          </div>
+          <div class="builder-step">
+            <div class="step-heading"><span class="step-number">C</span><div><h3>Capriche nos acompanhamentos</h3><p>Adicionais cobrados à parte.</p></div></div>
+            <div class="topping-grid" data-choice-group="toppings">
+              <button class="topping-button" type="button" data-value="Granola" data-price="3" aria-pressed="false"><span>🌾</span>Granola <b>+ R$ 3</b></button>
+              <button class="topping-button" type="button" data-value="Leite em pó" data-price="3" aria-pressed="false"><span>🥛</span>Leite em pó <b>+ R$ 3</b></button>
+              <button class="topping-button" type="button" data-value="Banana" data-price="2" aria-pressed="false"><span>🍌</span>Banana <b>+ R$ 2</b></button>
+              <button class="topping-button" type="button" data-value="Morango" data-price="4" aria-pressed="false"><span>🍓</span>Morango <b>+ R$ 4</b></button>
+              <button class="topping-button" type="button" data-value="Leite condensado" data-price="3" aria-pressed="false"><span>🍯</span>Leite condensado <b>+ R$ 3</b></button>
+              <button class="topping-button" type="button" data-value="Pasta de amendoim" data-price="4" aria-pressed="false"><span>🥜</span>Pasta de amendoim <b>+ R$ 4</b></button>
+              <button class="topping-button" type="button" data-value="Paçoca" data-price="3" aria-pressed="false"><span>🥜</span>Paçoca <b>+ R$ 3</b></button>
+              <button class="topping-button" type="button" data-value="Coco" data-price="3" aria-pressed="false"><span>🥥</span>Coco <b>+ R$ 3</b></button>
+            </div>
+          </div>
+          <div class="builder-total">
+            <div><span>Seu açaí</span><strong id="builder-summary">Médio · Açaí</strong></div>
+            <div class="total-price" id="builder-total" aria-live="polite">R$ 24,00</div>
+          </div>
+          <a class="button button--yellow button--wide" id="builder-order" href="#" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp <span aria-hidden="true">↗</span></a>
+          <p class="order-note">O pedido abre no WhatsApp para você confirmar com a loja.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section section-lilac" id="cardapio" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">Feito pra dar vontade</p><h2 id="menu-title">Escolha seu <span>favorito.</span></h2></div>
+          <p>Combinações queridinhas, feitas na hora e com ingredientes fresquinhos.</p>
+        </div>
+        <div class="menu-tabs" role="tablist" aria-label="Categorias do cardápio">
+          <button class="menu-tab is-active" id="tab-bowls" type="button" role="tab" aria-selected="true" aria-controls="menu-grid" data-category="bowls">Tigelas</button>
+          <button class="menu-tab" id="tab-smoothies" type="button" role="tab" aria-selected="false" aria-controls="menu-grid" data-category="smoothies">Smoothies</button>
+          <button class="menu-tab" id="tab-extras" type="button" role="tab" aria-selected="false" aria-controls="menu-grid" data-category="extras">Adicionais</button>
+          <button class="menu-tab" id="tab-drinks" type="button" role="tab" aria-selected="false" aria-controls="menu-grid" data-category="drinks">Bebidas</button>
+        </div>
+        <div class="menu-grid" id="menu-grid" role="tabpanel" aria-labelledby="tab-bowls"></div>
+        <div class="menu-bottom"><p>Não encontrou sua combinação? <a href="#monte-o-seu">Monte do seu jeito.</a></p></div>
+      </div>
+    </section>
+
+    <section class="reasons section-cream" aria-labelledby="reasons-title">
+      <div class="container">
+        <div class="section-heading section-heading--center reveal"><p class="eyebrow">Tem gosto de cuidado</p><h2 id="reasons-title">Por que Açaí Dez<span>!</span>?</h2><p>Coisa boa, do preparo até a última colherada.</p></div>
+        <div class="reason-grid">
+          <article class="reason-card reveal"><div class="reason-icon" aria-hidden="true">✿</div><h3>Açaí selecionado</h3><p>Textura cremosa e sabor que fala por si.</p></article>
+          <article class="reason-card reveal"><div class="reason-icon" aria-hidden="true">❋</div><h3>Sempre fresquinho</h3><p>Preparado na hora, com fruta de verdade.</p></article>
+          <article class="reason-card reveal"><div class="reason-icon" aria-hidden="true">✳</div><h3>Do seu jeito</h3><p>Monte uma mistura que tem a sua cara.</p></article>
+          <article class="reason-card reveal"><div class="reason-icon" aria-hidden="true">➜</div><h3>Vai com você</h3><p>Peça para retirar ou receba onde estiver.</p></article>
+          <article class="reason-card reveal"><div class="reason-icon reason-icon--green" aria-hidden="true">♡</div><h3>Opções veganas</h3><p>Escolhas gostosas para diferentes vontades.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section-dark" id="sobre" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=900&q=80" alt="Açaí servido com banana, morangos e granola" loading="lazy" width="900" height="1050">
+          <span class="about-sticker">Feito com<br>carinho <b aria-hidden="true">♥</b></span>
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow eyebrow--light">Um pouquinho sobre nós</p>
+          <h2 id="about-title">A gente acredita em açaí <span>sem complicação.</span></h2>
+          <p>A Açaí Dez! nasceu da vontade de servir um açaí gostoso, caprichado e com espaço para cada pessoa criar a própria combinação.</p>
+          <p class="placeholder-note">Texto de história provisório. Troque por aqui a trajetória real da marca, sua origem e o que inspira cada tigela.</p>
+          <a class="text-link text-link--light" href="#lojas">Vem conhecer de perto <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="locations section-lilac" id="lojas" aria-labelledby="locations-title">
+      <div class="container locations-layout">
+        <div class="locations-copy reveal">
+          <p class="eyebrow">Tem Açaí Dez! por perto</p>
+          <h2 id="locations-title">Seu próximo açaí está <span>mais perto.</span></h2>
+          <p>Consulte nossa loja e escolha como matar a vontade: passando por aqui ou recebendo em casa.</p>
+          <div class="store-card">
+            <span class="store-pin" aria-hidden="true">⌖</span>
+            <div><h3>Loja Centro</h3><p>Endereço da unidade · Florianópolis, SC</p><a class="text-link" href="https://maps.google.com/?q=Florianopolis" target="_blank" rel="noopener noreferrer">Ver no mapa <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="location-actions">
+            <a class="button button--yellow" data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="button button--purple" href="https://www.ifood.com.br/" target="_blank" rel="noopener noreferrer">Peça no delivery <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="placeholder-note">Endereço e links de delivery provisórios. Atualize com os dados da sua loja.</p>
+        </div>
+        <div class="map-card reveal" role="img" aria-label="Ilustração de mapa indicando uma loja em Florianópolis">
+          <div class="map-street map-street--one"></div><div class="map-street map-street--two"></div><div class="map-street map-street--three"></div>
+          <span class="map-park"></span><span class="map-marker"><b>✿</b></span>
+          <span class="map-label map-label--one">Açaí Dez!</span><span class="map-label map-label--two">Floripa</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-cream" id="contato" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div class="contact-copy reveal"><p class="eyebrow">Bora conversar?</p><h2 id="contact-title">Sua ideia pode virar <span>parceria.</span></h2><p>Quer levar a Açaí Dez! para sua cidade ou falar com a gente? Conta um pouquinho por aqui.</p>
+          <a class="contact-social" data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer"><span class="social-icon" aria-hidden="true">◉</span><span><b>WhatsApp</b><small>Chama a gente por mensagem</small></span><span aria-hidden="true">↗</span></a>
+          <a class="contact-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="social-icon social-icon--instagram" aria-hidden="true">◎</span><span><b>Instagram</b><small>@acaidez</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+        <form class="contact-form reveal" id="contact-form">
+          <label for="contact-name">Seu nome</label><input id="contact-name" name="name" autocomplete="name" placeholder="Como podemos te chamar?" required>
+          <label for="contact-email">Seu e-mail</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+          <label for="contact-subject">Quero conversar sobre</label>
+          <select id="contact-subject" name="subject" required><option value="" disabled selected>Escolha um assunto</option><option>Franquia e parceria</option><option>Pedido e delivery</option><option>Outro assunto</option></select>
+          <label for="contact-message">Sua mensagem</label><textarea id="contact-message" name="message" rows="3" placeholder="Escreva sua mensagem" required></textarea>
+          <button class="button button--yellow button--wide" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="form-note" aria-live="polite">O formulário abre uma conversa no WhatsApp. Seus dados não são armazenados aqui.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand brand--footer" href="#topo">Açaí <span>Dez!</span></a><p>Açaí do seu jeito.<br>Do seu jeito, mesmo.</p></div>
+      <div class="footer-links"><h2>Explore</h2><a href="#cardapio">Cardápio</a><a href="#monte-o-seu">Monte o seu</a><a href="#sobre">Nossa história</a><a href="#lojas">Encontre a gente</a></div>
+      <div class="footer-links"><h2>Fala com a gente</h2><a data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="#contato">Franquias e contato</a></div>
+      <a class="back-top" href="#topo" aria-label="Voltar ao início">↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© Açaí Dez! — Feito com carinho.</span><span>Florianópolis, SC</span><span>Açaí do seu jeito. <b>✳</b></span></div>
+  </footer>
+  <a class="whatsapp-float" data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer" aria-label="Fale com a Açaí Dez! pelo WhatsApp"><span aria-hidden="true">◉</span></a>
+</body>
+</html>
