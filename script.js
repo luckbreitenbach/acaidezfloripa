@@ -168,6 +168,92 @@
     });
   }
 
+
+  function setupHeroCarousel() {
+    const carousel = document.querySelector("[data-hero-carousel]");
+    if (!carousel) return;
+
+    const cups = [...carousel.querySelectorAll(".hero-cup")];
+    const videos = cups.map((cup) => cup.querySelector("video"));
+    const total = cups.length;
+    let position = 0;
+    let target = 0;
+    let frontIndex = -1;
+    let lastInteraction = performance.now();
+    let lastFrame = performance.now();
+
+    function wrappedOffset(index, currentPosition) {
+      let offset = index - currentPosition;
+      offset = ((offset + total / 2) % total + total) % total - total / 2;
+      return offset;
+    }
+
+    function setFront(index) {
+      if (index === frontIndex) return;
+      frontIndex = index;
+      cups.forEach((cup, cupIndex) => {
+        const video = videos[cupIndex];
+        cup.classList.toggle("is-front", cupIndex === index);
+        if (!video) return;
+        if (cupIndex === index && !prefersReducedMotion && !document.hidden) {
+          // Reinicia para a explosão original acontecer sempre que o copo vem para a frente.
+          try { video.currentTime = 0; } catch (error) { /* vídeo ainda carregando */ }
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }
+
+    function render(now) {
+      const elapsed = Math.min(now - lastFrame, 50);
+      lastFrame = now;
+
+      // Sem mouse por alguns segundos, gira devagar sozinho (útil no celular).
+      if (!prefersReducedMotion && now - lastInteraction > 4200) {
+        target += elapsed / 3000;
+      }
+
+      position += (target - position) * .085;
+      if (Math.abs(target - position) < .001) position = target;
+
+      cups.forEach((cup, index) => {
+        const offset = wrappedOffset(index, position);
+        const distance = Math.abs(offset);
+        const x = offset * 148;
+        const scale = 1 - distance * .13;
+        cup.style.transform = `translate(-50%, -50%) translateX(${x}px) translateZ(${-distance * 135}px) rotateY(${offset * -27}deg) scale(${scale})`;
+        cup.style.zIndex = String(30 - Math.round(distance * 3));
+        cup.style.opacity = String(Math.max(.24, 1 - distance * .27));
+        cup.style.filter = `blur(${distance * 1.15}px) saturate(${1 - distance * .12})`;
+      });
+
+      setFront(((Math.round(position) % total) + total) % total);
+      window.requestAnimationFrame(render);
+    }
+
+    function moveToPointer(event) {
+      const bounds = carousel.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+      const desired = ratio * (total - 1);
+      // Mantém a volta atual para o carrossel não saltar ao passar o mouse.
+      const cycle = Math.round((position - desired) / total) * total;
+      target = cycle + desired;
+      lastInteraction = performance.now();
+    }
+
+    carousel.addEventListener("pointermove", moveToPointer);
+    carousel.addEventListener("pointerdown", moveToPointer);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) videos.forEach((video) => video && video.pause());
+      else if (frontIndex >= 0 && videos[frontIndex] && !prefersReducedMotion) {
+        videos[frontIndex].play().catch(() => {});
+      }
+    });
+
+    window.requestAnimationFrame(render);
+  }
+
   function setupAnimations() {
     if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
       document.documentElement.classList.add("js-motion");
@@ -180,22 +266,13 @@
       }
       const heroTimeline = window.gsap.timeline({ delay: .12 });
       heroTimeline.to(".hero-copy > *", { y: 0, opacity: 1, duration: .65, stagger: .1, ease: "power3.out" })
-        .to(".hero-image-wrap", { opacity: 1, scale: 1, rotation: 4, duration: .9, ease: "back.out(1.5)" }, "-=.55");
+        .to(".hero-carousel", { opacity: 1, scale: 1, duration: .9, ease: "back.out(1.5)" }, "-=.55");
       window.gsap.utils.toArray(".reveal").forEach((element) => {
         window.gsap.to(element, {
           y: 0, opacity: 1, duration: .7, ease: "power2.out",
           scrollTrigger: { trigger: element, start: "top 88%", once: true }
         });
       });
-      const visual = document.querySelector(".hero-visual");
-      visual.addEventListener("pointermove", (event) => {
-        if (event.pointerType === "touch") return;
-        const bounds = visual.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - .5;
-        const y = (event.clientY - bounds.top) / bounds.height - .5;
-        window.gsap.to(".float-fruit", { x: x * 18, y: y * 18, duration: .5, overwrite: true });
-      });
-      visual.addEventListener("pointerleave", () => window.gsap.to(".float-fruit", { x: 0, y: 0, duration: .6 }));
       document.querySelectorAll(".magnetic").forEach((button) => {
         button.addEventListener("pointermove", (event) => {
           if (event.pointerType === "touch") return;
@@ -224,6 +301,7 @@
     setupNavigation();
     setupContactForm();
     setupWhatsAppLinks();
+    setupHeroCarousel();
     setupAnimations();
     window.setTimeout(() => preloader.classList.add("is-hidden"), prefersReducedMotion ? 0 : 650);
     window.setTimeout(() => preloader.remove(), prefersReducedMotion ? 350 : 1200);

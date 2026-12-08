@@ -329,3 +329,54 @@ h2 span, h1 span { color: var(--roxo-vivo); }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js-motion .reveal, .js-motion .hero-copy > *, .js-motion .hero-image-wrap { opacity: 1 !important; transform: none !important; }
 }
+
+
+/* Carrossel de copos do hero: só os copos, sem nomes ou informações. */
+.hero-visual { width: min(100%, 600px); }
+.hero-carousel {
+  position: relative;
+  height: 560px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hero-cup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(292px, 62vw);
+  aspect-ratio: .84;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 34px;
+  background: #f7d774;
+  box-shadow: 0 34px 70px rgba(18, 5, 35, .42);
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+.hero-cup video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-cup.is-front {
+  box-shadow: 0 42px 90px rgba(18, 5, 35, .52), 0 0 0 1px rgba(255,255,255,.18);
+}
+.js-motion .hero-carousel { opacity: 0; transform: scale(.94); }
+@media (max-width: 900px) {
+  .hero-carousel { height: 500px; }
+  .hero-cup { width: min(262px, 58vw); }
+}
+@media (max-width: 640px) {
+  .hero-visual { width: min(100%, 430px); }
+  .hero-carousel { height: 440px; }
+  .hero-cup { width: min(238px, 64vw); border-radius: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-motion .hero-carousel { opacity: 1 !important; transform: none !important; }
+}
