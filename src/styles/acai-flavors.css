@@ -1,0 +1,46 @@
+.acai-flavor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.acai-flavor-card {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #fff7ed;
+  box-shadow: 0 18px 45px rgb(59 23 79 / 16%);
+}
+
+.acai-flavor-card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #fde68a;
+}
+
+.acai-flavor-card__caption {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  color: #3b174f;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.acai-flavor-card__caption strong {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.acai-flavor-card__caption span {
+  color: #6b5878;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acai-flavor-card__media {
+    animation: none;
+  }
+}
