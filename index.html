@@ -81,37 +81,22 @@
           <div class="hero-note"><span class="leaf-icon" aria-hidden="true">✳</span> Do jeitinho que bate a vontade.</div>
         </div>
         <div class="hero-visual">
-          <div class="hero-carousel" data-hero-carousel aria-label="Carrossel animado de copos da Açaí Dez">
-            <figure class="hero-cup" aria-label="Copo de açaí com morango, banana e leite em pó">
-              <video muted loop playsinline preload="metadata" poster="public/assets/acai-dez/morango-banana-leite-em-po-poster.png">
-                <source src="public/assets/acai-dez/morango-banana-leite-em-po.webm" type="video/webm">
-                <source src="public/assets/acai-dez/morango-banana-leite-em-po.mp4" type="video/mp4">
-              </video>
+          <div class="flavor-showcase" data-flavor-showcase>
+            <figure class="flavor-showcase__visual">
+              <img id="flavor-image" src="public/assets/acai-dez/morango-banana-leite-em-po-poster.png" alt="Copo de Morango, banana & leite em pó">
             </figure>
-            <figure class="hero-cup" aria-label="Copo de cupuaçu com abacaxi">
-              <video muted loop playsinline preload="metadata" poster="public/assets/acai-dez/cupuacu-abacaxi-poster.png">
-                <source src="public/assets/acai-dez/cupuacu-abacaxi.webm" type="video/webm">
-                <source src="public/assets/acai-dez/cupuacu-abacaxi.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure class="hero-cup" aria-label="Copo de smoothie de morango">
-              <video muted loop playsinline preload="metadata" poster="public/assets/acai-dez/smoothie-morango-poster.png">
-                <source src="public/assets/acai-dez/smoothie-morango.webm" type="video/webm">
-                <source src="public/assets/acai-dez/smoothie-morango.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure class="hero-cup" aria-label="Copo de smoothie de manga e coco">
-              <video muted loop playsinline preload="metadata" poster="public/assets/acai-dez/smoothie-manga-coco-poster.png">
-                <source src="public/assets/acai-dez/smoothie-manga-coco.webm" type="video/webm">
-                <source src="public/assets/acai-dez/smoothie-manga-coco.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure class="hero-cup" aria-label="Copo de açaí com leite em pó e creme de avelã">
-              <video muted loop playsinline preload="metadata" poster="public/assets/acai-dez/leite-em-po-creme-de-avela-poster.png">
-                <source src="public/assets/acai-dez/leite-em-po-creme-de-avela.webm" type="video/webm">
-                <source src="public/assets/acai-dez/leite-em-po-creme-de-avela.mp4" type="video/mp4">
-              </video>
-            </figure>
+            <div class="flavor-showcase__copy" aria-live="polite">
+              <span class="flavor-showcase__size">Copo de 400 ml</span>
+              <h2 id="flavor-name">Morango, banana & leite em pó</h2>
+              <p id="flavor-description">Camadas de açaí cremoso, morango, banana e leite em pó, montadas para você sentir cada ingrediente na colherada.</p>
+            </div>
+            <div class="flavor-showcase__buttons" aria-label="Escolha um sabor">
+              <button class="flavor-button is-active" type="button" data-flavor="morango-banana-leite-em-po" aria-pressed="true">Morango, banana & leite em pó</button>
+              <button class="flavor-button" type="button" data-flavor="cupuacu-abacaxi" aria-pressed="false">Cupuaçu & abacaxi</button>
+              <button class="flavor-button" type="button" data-flavor="smoothie-morango" aria-pressed="false">Smoothie de morango</button>
+              <button class="flavor-button" type="button" data-flavor="leite-em-po-creme-de-avela" aria-pressed="false">Leite em pó & creme de avelã</button>
+              <button class="flavor-button" type="button" data-flavor="smoothie-manga-coco" aria-pressed="false">Smoothie de manga & coco</button>
+            </div>
           </div>
         </div>
       </div>
@@ -182,15 +167,50 @@
       <div class="container">
         <div class="section-heading reveal">
           <div><p class="eyebrow">Feito pra dar vontade</p><h2 id="menu-title">Escolha seu <span>favorito.</span></h2></div>
-          <p>Combinações queridinhas, feitas na hora e com ingredientes fresquinhos.</p>
+          <p>Os cinco copos da Açaí Dez!, um de cada vez, com os ingredientes de cada sabor.</p>
         </div>
-        <div class="menu-tabs" role="tablist" aria-label="Categorias do cardápio">
-          <button class="menu-tab is-active" id="tab-bowls" type="button" role="tab" aria-selected="true" aria-controls="menu-grid" data-category="bowls">Tigelas</button>
-          <button class="menu-tab" id="tab-smoothies" type="button" role="tab" aria-selected="false" aria-controls="menu-grid" data-category="smoothies">Smoothies</button>
-          <button class="menu-tab" id="tab-extras" type="button" role="tab" aria-selected="false" aria-controls="menu-grid" data-category="extras">Adicionais</button>
-          <button class="menu-tab" id="tab-drinks" type="button" role="tab" aria-selected="false" aria-controls="menu-grid" data-category="drinks">Bebidas</button>
+        <div class="menu-grid flavor-grid" id="menu-grid">
+          <article class="menu-card flavor-card">
+            <div class="menu-card__image flavor-card__image"><img src="public/assets/acai-dez/morango-banana-leite-em-po-poster.png" alt="Copo de Morango, banana & leite em pó" loading="lazy"></div>
+            <div class="menu-card__body">
+              <div class="menu-card__top"><h3>Morango, banana & leite em pó</h3></div>
+              <p>Camadas de açaí cremoso, morango, banana e leite em pó, montadas para você sentir cada ingrediente na colherada.</p>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+            </div>
+          </article>
+          <article class="menu-card flavor-card">
+            <div class="menu-card__image flavor-card__image"><img src="public/assets/acai-dez/cupuacu-abacaxi-poster.png" alt="Copo de Cupuaçu & abacaxi" loading="lazy"></div>
+            <div class="menu-card__body">
+              <div class="menu-card__top"><h3>Cupuaçu & abacaxi</h3></div>
+              <p>Creme de cupuaçu com abacaxi, em uma combinação tropical, refrescante e bem cremosa.</p>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+            </div>
+          </article>
+          <article class="menu-card flavor-card">
+            <div class="menu-card__image flavor-card__image"><img src="public/assets/acai-dez/smoothie-morango-poster.png" alt="Copo de Smoothie de morango" loading="lazy"></div>
+            <div class="menu-card__body">
+              <div class="menu-card__top"><h3>Smoothie de morango</h3></div>
+              <p>Morango batido em um smoothie geladinho, leve e cheio de sabor de fruta.</p>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+            </div>
+          </article>
+          <article class="menu-card flavor-card">
+            <div class="menu-card__image flavor-card__image"><img src="public/assets/acai-dez/leite-em-po-creme-de-avela-poster.png" alt="Copo de Leite em pó & creme de avelã" loading="lazy"></div>
+            <div class="menu-card__body">
+              <div class="menu-card__top"><h3>Leite em pó & creme de avelã</h3></div>
+              <p>Camadas de açaí, leite em pó e creme de avelã para quem gosta de um copo mais doce e cremoso.</p>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+            </div>
+          </article>
+          <article class="menu-card flavor-card">
+            <div class="menu-card__image flavor-card__image"><img src="public/assets/acai-dez/smoothie-manga-coco-poster.png" alt="Copo de Smoothie de manga & coco" loading="lazy"></div>
+            <div class="menu-card__body">
+              <div class="menu-card__top"><h3>Smoothie de manga & coco</h3></div>
+              <p>Manga e coco em um smoothie tropical, refrescante e com textura suave.</p>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+            </div>
+          </article>
         </div>
-        <div class="menu-grid" id="menu-grid" role="tabpanel" aria-labelledby="tab-bowls"></div>
         <div class="menu-bottom"><p>Não encontrou sua combinação? <a href="#monte-o-seu">Monte do seu jeito.</a></p></div>
       </div>
     </section>
