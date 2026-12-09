@@ -422,3 +422,10 @@ h2 span, h1 span { color: var(--roxo-vivo); }
   .hero-carousel { height: 500px; }
   .hero-cup { width: min(430px, 96vw); }
 }
+
+
+/* Copos 15% menores, mantendo a mesma translucidez. */
+.hero-cup { width: min(561px, 76.5vw); }
+@media (max-width: 1100px) { .hero-cup { width: min(476px, 74.8vw); } }
+@media (max-width: 900px) { .hero-cup { width: min(425px, 78.2vw); } }
+@media (max-width: 640px) { .hero-cup { width: min(366px, 81.6vw); } }
