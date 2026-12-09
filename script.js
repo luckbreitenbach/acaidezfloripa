@@ -23,6 +23,14 @@
     cup.dataset.base = builderState.base;
     const label = document.querySelector("#cup-label");
     if (label) label.textContent = `${builderState.size} · ${builderState.base}`;
+    const basePhoto = document.querySelector("#cup-base-photo");
+    if (basePhoto) {
+      const baseSlug = builderState.base === "Creme de cupuaçu" ? "base-cupuacu" : builderState.base === "Smoothie" ? "base-smoothie" : "base-acai";
+      const src = `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
+      if (!basePhoto.src.endsWith(src)) basePhoto.src = src;
+    }
+    const fruitTop = document.querySelector("#cup-fruit-top");
+    if (fruitTop) fruitTop.classList.toggle("is-visible", builderState.toppings.some((item) => item.layer === "frutas"));
     const selectedLayers = new Set(builderState.toppings.map((item) => item.layer));
     const orderedLayers = builderState.toppings.map((item) => item.layer);
     cup.querySelectorAll(".cup-layer").forEach((layer) => {

@@ -499,3 +499,21 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .layer-frutas i:nth-child(6) { left: 88%; top: -28px; background: #FF70A6; }
 .layer-leite-em-po { background: linear-gradient(180deg,#FFFFFF,#EDE0D4); }
 .layer-pacoca { background: repeating-linear-gradient(45deg,#C68B3E 0 14px,#9C6644 14px 28px); }
+
+
+/* Montagem realista com fotos geradas: base, camadas e frutas no topo. */
+.builder-cup { height: 480px; }
+.cup-base-photo { position: absolute; z-index: 1; left: 50%; bottom: 42px; width: 250px; height: 360px; object-fit: cover; object-position: center; transform: translateX(-50%); border-radius: 18px; filter: drop-shadow(0 24px 24px rgba(42,18,69,.22)); transition: width .45s ease, height .45s ease; }
+.builder-cup[data-size="250ml"] .cup-base-photo { width: 205px; height: 295px; }
+.builder-cup[data-size="400ml"] .cup-base-photo { width: 250px; height: 360px; }
+.builder-cup[data-size="600ml"] .cup-base-photo { width: 285px; height: 410px; }
+.builder-cup .cup-fill { display: none; }
+.builder-cup .cup-glass { display: none; }
+.builder-cup .cup-toppings { z-index: 3; left: 50%; bottom: 74px; width: 176px; height: 300px; transform: translateX(-50%); clip-path: polygon(4% 0,96% 0,86% 100%,14% 100%); }
+.builder-cup[data-size="250ml"] .cup-toppings { width: 144px; height: 238px; bottom: 70px; }
+.builder-cup[data-size="600ml"] .cup-toppings { width: 202px; height: 348px; bottom: 76px; }
+.builder-cup .cup-layer { left: 0; width: 100%; height: 46px; object-fit: cover; object-position: center; }
+.cup-fruit-top { position: absolute; z-index: 4; left: 50%; bottom: 330px; width: 230px; height: 120px; object-fit: cover; object-position: center; transform: translateX(-50%) translateY(34px) scale(.82); opacity: 0; border-radius: 50%; mix-blend-mode: multiply; transition: opacity .4s ease, transform .55s cubic-bezier(.2,.8,.3,1.3); pointer-events: none; }
+.builder-cup[data-size="250ml"] .cup-fruit-top { bottom: 268px; width: 190px; }
+.builder-cup[data-size="600ml"] .cup-fruit-top { bottom: 382px; width: 260px; }
+.cup-fruit-top.is-visible { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
