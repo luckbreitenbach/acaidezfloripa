@@ -23,26 +23,13 @@
     cup.dataset.base = builderState.base;
     const label = document.querySelector("#cup-label");
     if (label) label.textContent = `${builderState.size} · ${builderState.base}`;
-    const photo = document.querySelector("#cup-photo");
-    if (photo) {
-      const layers = new Set(builderState.toppings.map((item) => item.layer));
-      let slug = "morango-banana-leite-em-po";
-      if (builderState.base === "Creme de cupuaçu") slug = "cupuacu-abacaxi";
-      else if (builderState.base === "Smoothie" && layers.has("frutas")) slug = "smoothie-manga-coco";
-      else if (builderState.base === "Smoothie") slug = "smoothie-morango";
-      else if (layers.has("creme-avela") || (layers.has("leite-em-po") && !layers.has("frutas"))) slug = "leite-em-po-creme-de-avela";
-      const src = `public/assets/acai-dez/${slug}-poster.png`;
-      if (!photo.src.endsWith(src)) {
-        photo.classList.remove("is-swapping");
-        void photo.offsetWidth;
-        photo.src = src;
-        photo.classList.add("is-swapping");
-      }
-    }
     const selectedLayers = new Set(builderState.toppings.map((item) => item.layer));
+    const orderedLayers = builderState.toppings.map((item) => item.layer);
     cup.querySelectorAll(".cup-layer").forEach((layer) => {
       const name = [...layer.classList].find((item) => item.startsWith("layer-"))?.replace("layer-", "");
-      layer.classList.toggle("is-visible", selectedLayers.has(name));
+      const index = orderedLayers.indexOf(name);
+      layer.classList.toggle("is-visible", index >= 0);
+      if (index >= 0) layer.style.bottom = `${index * 42}px`;
     });
     cup.classList.remove("is-building");
     void cup.offsetWidth;

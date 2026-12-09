@@ -473,3 +473,29 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .builder-cup .cup-toppings { z-index: 4; bottom: 150px; height: 220px; clip-path: none; overflow: visible; }
 .builder-cup .cup-layer { border-radius: 999px; box-shadow: 0 8px 18px rgba(42,18,69,.18); }
 @media (prefers-reduced-motion: reduce) { .cup-photo { transition: none; } .cup-photo.is-swapping { animation: none; } }
+
+
+/* Montagem em camadas: líquido da base preenche o copo e complementos empilham. */
+.builder-cup { height: 460px; }
+.cup-fill { z-index: 1; bottom: 54px; width: 190px; height: 300px; opacity: 1; }
+.builder-cup[data-size="250ml"] .cup-fill, .builder-cup[data-size="250ml"] .cup-glass, .builder-cup[data-size="250ml"] .cup-toppings { width: 150px; height: 220px; }
+.builder-cup[data-size="400ml"] .cup-fill, .builder-cup[data-size="400ml"] .cup-glass, .builder-cup[data-size="400ml"] .cup-toppings { width: 190px; height: 300px; }
+.builder-cup[data-size="600ml"] .cup-fill, .builder-cup[data-size="600ml"] .cup-glass, .builder-cup[data-size="600ml"] .cup-toppings { width: 225px; height: 360px; }
+.builder-cup[data-base="Açaí"] .cup-fill { background: linear-gradient(180deg,#8E2DE2 0%,#5A189A 55%,#3C096C 100%); }
+.builder-cup[data-base="Creme de cupuaçu"] .cup-fill { background: linear-gradient(180deg,#FFE5B4 0%,#F2C57C 55%,#D9A05B 100%); }
+.builder-cup[data-base="Smoothie"] .cup-fill { background: linear-gradient(180deg,#FF8FA3 0%,#EF476F 55%,#C9184A 100%); }
+.cup-glass { z-index: 5; bottom: 54px; opacity: 1; background: linear-gradient(105deg, rgba(255,255,255,.38), rgba(255,255,255,.04) 45%, rgba(255,255,255,.32)); }
+.cup-toppings { z-index: 3; bottom: 54px; clip-path: polygon(0 0,100% 0,88% 100%,12% 100%); overflow: hidden; }
+.cup-layer { top: auto; bottom: 0; height: 42px; border-radius: 0; box-shadow: inset 0 2px 0 rgba(255,255,255,.35); }
+.layer-creme-avela { background: linear-gradient(180deg,#8B5A2B,#5C3317); }
+.layer-granola { background: radial-gradient(circle at 18% 45%,#E8C07A 0 7px,transparent 8px),radial-gradient(circle at 48% 35%,#B07D3C 0 6px,transparent 7px),radial-gradient(circle at 78% 55%,#D9A05B 0 7px,transparent 8px),#C68B3E; }
+.layer-frutas { background: linear-gradient(180deg,rgba(255,228,94,.95),rgba(239,71,111,.95)); overflow: visible; }
+.layer-frutas i { position: absolute; top: -24px; width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 6px 12px rgba(42,18,69,.22); }
+.layer-frutas i:nth-child(1) { left: 8%; background: #FFE45E; }
+.layer-frutas i:nth-child(2) { left: 27%; top: -34px; background: #EF476F; }
+.layer-frutas i:nth-child(3) { left: 46%; background: #FFF3B0; }
+.layer-frutas i:nth-child(4) { left: 63%; top: -32px; background: #FFFFFF; border: 3px solid #EDE0D4; }
+.layer-frutas i:nth-child(5) { left: 78%; background: #4361EE; }
+.layer-frutas i:nth-child(6) { left: 88%; top: -28px; background: #FF70A6; }
+.layer-leite-em-po { background: linear-gradient(180deg,#FFFFFF,#EDE0D4); }
+.layer-pacoca { background: repeating-linear-gradient(45deg,#C68B3E 0 14px,#9C6644 14px 28px); }
