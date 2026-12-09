@@ -29,15 +29,17 @@
       const src = `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
       if (!basePhoto.src.endsWith(src)) basePhoto.src = src;
     }
-    const fruitTop = document.querySelector("#cup-fruit-top");
-    if (fruitTop) fruitTop.classList.toggle("is-visible", builderState.toppings.some((item) => item.layer === "frutas"));
+    document.querySelectorAll(".cup-fruit-top").forEach((top) => {
+      const fruit = [...top.classList].find((item) => item.startsWith("fruit-top-"))?.replace("fruit-top-", "");
+      top.classList.toggle("is-visible", builderState.toppings.some((item) => item.layer === fruit));
+    });
     const selectedLayers = new Set(builderState.toppings.map((item) => item.layer));
     const orderedLayers = builderState.toppings.map((item) => item.layer);
     cup.querySelectorAll(".cup-layer").forEach((layer) => {
       const name = [...layer.classList].find((item) => item.startsWith("layer-"))?.replace("layer-", "");
       const index = orderedLayers.indexOf(name);
       layer.classList.toggle("is-visible", index >= 0);
-      if (index >= 0) layer.style.bottom = `${index * 42}px`;
+      if (index >= 0) layer.style.bottom = `${index * 34}px`;
     });
     cup.classList.remove("is-building");
     void cup.offsetWidth;

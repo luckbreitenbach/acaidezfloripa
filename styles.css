@@ -517,3 +517,13 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .builder-cup[data-size="250ml"] .cup-fruit-top { bottom: 268px; width: 190px; }
 .builder-cup[data-size="600ml"] .cup-fruit-top { bottom: 382px; width: 260px; }
 .cup-fruit-top.is-visible { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+
+/* Frutas separadas e composição realista sem blocos: máscaras suaves nas camadas. */
+.builder-cup .cup-layer { height: 38px; opacity: 0; mix-blend-mode: normal; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+.builder-cup .cup-layer.is-visible { opacity: .96; }
+.cup-fruit-top { width: 150px; height: 92px; bottom: 348px; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, transparent 76%); mask-image: radial-gradient(ellipse at center, #000 52%, transparent 76%); }
+.fruit-top-abacaxi { margin-left: -92px; } .fruit-top-morango { margin-left: -46px; } .fruit-top-banana { margin-left: 0; }
+.fruit-top-coco { margin-left: 46px; } .fruit-top-mirtillo { margin-left: 84px; } .fruit-top-pitaya { margin-left: 118px; }
+.builder-cup[data-size="250ml"] .cup-fruit-top { bottom: 286px; width: 126px; }
+.builder-cup[data-size="600ml"] .cup-fruit-top { bottom: 400px; width: 168px; }
