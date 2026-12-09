@@ -380,3 +380,22 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 @media (prefers-reduced-motion: reduce) {
   .js-motion .hero-carousel { opacity: 1 !important; transform: none !important; }
 }
+
+
+/* Copos sem quadro: fundo transparente, aparece o fundo do site. */
+.hero-cup {
+  width: min(368px, 72vw);
+  aspect-ratio: 1.04;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.hero-cup video {
+  object-fit: contain;
+  filter: drop-shadow(0 28px 28px rgba(18, 5, 35, .34));
+}
+.hero-cup.is-front { box-shadow: none; }
+@media (max-width: 900px) { .hero-cup { width: min(326px, 66vw); } }
+@media (max-width: 640px) { .hero-cup { width: min(292px, 76vw); border-radius: 0; } }

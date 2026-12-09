@@ -214,18 +214,18 @@
         target += elapsed / 3000;
       }
 
-      position += (target - position) * .085;
+      position += (target - position) * .065;
       if (Math.abs(target - position) < .001) position = target;
 
       cups.forEach((cup, index) => {
         const offset = wrappedOffset(index, position);
         const distance = Math.abs(offset);
-        const x = offset * 148;
+        const x = offset * 172;
         const scale = 1 - distance * .13;
-        cup.style.transform = `translate(-50%, -50%) translateX(${x}px) translateZ(${-distance * 135}px) rotateY(${offset * -27}deg) scale(${scale})`;
+        cup.style.transform = `translate(-50%, -50%) translateX(${x}px) translateZ(${-distance * 135}px) rotateY(${offset * -22}deg) scale(${scale})`;
         cup.style.zIndex = String(30 - Math.round(distance * 3));
         cup.style.opacity = String(Math.max(.24, 1 - distance * .27));
-        cup.style.filter = `blur(${distance * 1.15}px) saturate(${1 - distance * .12})`;
+        cup.style.filter = `saturate(${1 - distance * .1}) brightness(${1 - distance * .08})`;
       });
 
       setFront(((Math.round(position) % total) + total) % total);
