@@ -180,6 +180,7 @@
     let target = 0;
     let frontIndex = -1;
     let lastInteraction = performance.now();
+    let hovering = false;
     let lastFrame = performance.now();
 
     function wrappedOffset(index, currentPosition) {
@@ -209,41 +210,51 @@
       const elapsed = Math.min(now - lastFrame, 50);
       lastFrame = now;
 
-      // Sem mouse por alguns segundos, gira devagar sozinho (útil no celular).
-      if (!prefersReducedMotion && now - lastInteraction > 4200) {
+      // Com o mouse em cima, o carrossel passa sozinho.
+      // Sem interação por alguns segundos, gira devagar (útil no celular).
+      if (!prefersReducedMotion && hovering) {
+        target += elapsed / 1900;
+        lastInteraction = now;
+      } else if (!prefersReducedMotion && now - lastInteraction > 4200) {
         target += elapsed / 3000;
       }
 
       position += (target - position) * .065;
       if (Math.abs(target - position) < .001) position = target;
 
+      const radiusX = Math.min(330, carousel.clientWidth * .42);
       cups.forEach((cup, index) => {
         const offset = wrappedOffset(index, position);
-        const distance = Math.abs(offset);
-        const x = offset * 172;
-        const scale = 1 - distance * .13;
-        cup.style.transform = `translate(-50%, -50%) translateX(${x}px) translateZ(${-distance * 135}px) rotateY(${offset * -22}deg) scale(${scale})`;
-        cup.style.zIndex = String(30 - Math.round(distance * 3));
-        cup.style.opacity = String(Math.max(.24, 1 - distance * .27));
-        cup.style.filter = `saturate(${1 - distance * .1}) brightness(${1 - distance * .08})`;
+        const angle = offset * (Math.PI * 2 / total);
+        const sin = Math.sin(angle);
+        const cos = Math.cos(angle);
+        const x = sin * radiusX;
+        const y = (1 - cos) * 30;
+        const z = (cos - 1) * 310;
+        const scale = .78 + cos * .44; // frente: 1.22, laterais e fundo menores
+        cup.style.transform = `translate(-50%, -50%) translateX(${x}px) translateY(${y}px) translateZ(${z}px) rotateY(${sin * -24}deg) scale(${scale})`;
+        cup.style.zIndex = String(30 + Math.round(cos * 10));
+        cup.style.opacity = String(.42 + ((cos + 1) / 2) * .58);
+        cup.style.filter = `saturate(${.82 + ((cos + 1) / 2) * .18}) brightness(${.86 + ((cos + 1) / 2) * .14})`;
       });
 
       setFront(((Math.round(position) % total) + total) % total);
       window.requestAnimationFrame(render);
     }
 
-    function moveToPointer(event) {
-      const bounds = carousel.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
-      const desired = ratio * (total - 1);
-      // Mantém a volta atual para o carrossel não saltar ao passar o mouse.
-      const cycle = Math.round((position - desired) / total) * total;
-      target = cycle + desired;
+    carousel.addEventListener("pointerenter", () => {
+      hovering = true;
       lastInteraction = performance.now();
-    }
-
-    carousel.addEventListener("pointermove", moveToPointer);
-    carousel.addEventListener("pointerdown", moveToPointer);
+    });
+    carousel.addEventListener("pointerleave", () => {
+      hovering = false;
+      target = Math.round(target);
+      lastInteraction = performance.now();
+    });
+    carousel.addEventListener("pointerdown", () => {
+      hovering = true;
+      lastInteraction = performance.now();
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) videos.forEach((video) => video && video.pause());
       else if (frontIndex >= 0 && videos[frontIndex] && !prefersReducedMotion) {
