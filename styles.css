@@ -459,3 +459,17 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 @keyframes cup-pop { 0% { transform: translateX(-50%) scale(1); } 45% { transform: translateX(-50%) scale(1.035) rotate(-1deg); } 100% { transform: translateX(-50%) scale(1); } }
 .cup-label { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: #2A1245; color: #fff; font-size: .85rem; font-weight: 900; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .cup-fill, .cup-layer { transition: none; } .builder-cup.is-building .cup-glass { animation: none; } }
+
+
+/* Foto real dos copos gerados na animação de montagem. */
+.cup-photo { position: absolute; z-index: 2; left: 50%; bottom: 42px; width: min(330px, 92%); aspect-ratio: 1.04; object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 24px 24px rgba(42,18,69,.28)); transition: width .45s ease, transform .45s ease; }
+.builder-cup[data-size="250ml"] .cup-photo { width: min(260px, 82%); }
+.builder-cup[data-size="400ml"] .cup-photo { width: min(330px, 92%); }
+.builder-cup[data-size="600ml"] .cup-photo { width: min(380px, 100%); }
+.cup-photo.is-swapping { animation: cup-photo-in .55s cubic-bezier(.2,.8,.3,1.25); }
+@keyframes cup-photo-in { 0% { opacity: .25; transform: translateX(-50%) translateY(26px) scale(.92) rotate(-2deg); } 100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1) rotate(0); } }
+.builder-cup .cup-fill { opacity: .28; }
+.builder-cup .cup-glass { opacity: .18; }
+.builder-cup .cup-toppings { z-index: 4; bottom: 150px; height: 220px; clip-path: none; overflow: visible; }
+.builder-cup .cup-layer { border-radius: 999px; box-shadow: 0 8px 18px rgba(42,18,69,.18); }
+@media (prefers-reduced-motion: reduce) { .cup-photo { transition: none; } .cup-photo.is-swapping { animation: none; } }
