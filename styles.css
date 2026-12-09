@@ -436,3 +436,26 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .flavor-grid { align-items: stretch; }
 .flavor-card__image { aspect-ratio: 1.04; background: linear-gradient(135deg, #F6EAFB, #E7D5F6); }
 .flavor-card__image img { object-fit: contain; padding: 12px; }
+
+
+/* Copo animado do Monte o seu: tamanho, base e acompanhamentos ao vivo. */
+.builder-cup { position: relative; width: min(300px, 78%); height: 420px; margin: 34px auto 0; }
+.cup-glass { position: absolute; z-index: 3; left: 50%; bottom: 54px; width: 190px; height: 300px; transform: translateX(-50%); clip-path: polygon(0 0,100% 0,88% 100%,12% 100%); border: 4px solid rgba(90,45,140,.35); background: linear-gradient(105deg, rgba(255,255,255,.55), rgba(255,255,255,.08) 45%, rgba(255,255,255,.45)); display: grid; place-items: center; text-align: center; color: #fff; font: 800 1.35rem/1.05 var(--font-display); text-shadow: 0 2px 8px rgba(42,18,69,.55); pointer-events: none; }
+.cup-fill { position: absolute; z-index: 1; left: 50%; bottom: 58px; width: 178px; height: 210px; transform: translateX(-50%); clip-path: polygon(0 0,100% 0,88% 100%,12% 100%); background: linear-gradient(180deg,#7B2CBF,#3C096C); transition: height .55s cubic-bezier(.2,.8,.3,1.2), background .4s ease; }
+.builder-cup[data-size="250ml"] .cup-fill { height: 150px; }
+.builder-cup[data-size="400ml"] .cup-fill { height: 215px; }
+.builder-cup[data-size="600ml"] .cup-fill { height: 282px; }
+.builder-cup[data-base="Creme de cupuaçu"] .cup-fill { background: linear-gradient(180deg,#F6D7A8,#D9A05B); }
+.builder-cup[data-base="Smoothie"] .cup-fill { background: linear-gradient(180deg,#FF8FA3,#D90429); }
+.cup-toppings { position: absolute; z-index: 2; left: 50%; bottom: 58px; width: 178px; height: 300px; transform: translateX(-50%); clip-path: polygon(0 0,100% 0,88% 100%,12% 100%); pointer-events: none; }
+.cup-layer { position: absolute; left: 0; width: 100%; height: 34px; opacity: 0; transform: translateY(-90px); transition: opacity .35s ease, transform .55s cubic-bezier(.2,.8,.3,1.35); }
+.cup-layer.is-visible { opacity: 1; transform: translateY(0); }
+.layer-creme-avela { top: 18px; background: repeating-linear-gradient(115deg,#5C3317 0 18px,#8B5A2B 18px 36px); }
+.layer-granola { top: 58px; background: radial-gradient(circle at 18% 45%,#D9A05B 0 7px,transparent 8px),radial-gradient(circle at 48% 35%,#B07D3C 0 6px,transparent 7px),radial-gradient(circle at 78% 55%,#E8C07A 0 7px,transparent 8px),#C68B3E; }
+.layer-frutas { top: 98px; background: radial-gradient(circle at 15% 50%,#FFE45E 0 13px,transparent 14px),radial-gradient(circle at 38% 42%,#EF476F 0 13px,transparent 14px),radial-gradient(circle at 60% 55%,#FFF3B0 0 12px,transparent 13px),radial-gradient(circle at 82% 45%,#FF70A6 0 13px,transparent 14px); }
+.layer-leite-em-po { top: 138px; background: linear-gradient(180deg,#FFFFFF,#EDE0D4); }
+.layer-pacoca { top: 178px; background: repeating-linear-gradient(45deg,#C68B3E 0 14px,#9C6644 14px 28px); }
+.builder-cup.is-building .cup-glass { animation: cup-pop .45s ease; }
+@keyframes cup-pop { 0% { transform: translateX(-50%) scale(1); } 45% { transform: translateX(-50%) scale(1.035) rotate(-1deg); } 100% { transform: translateX(-50%) scale(1); } }
+.cup-label { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: #2A1245; color: #fff; font-size: .85rem; font-weight: 900; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .cup-fill, .cup-layer { transition: none; } .builder-cup.is-building .cup-glass { animation: none; } }

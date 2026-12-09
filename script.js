@@ -15,7 +15,23 @@
   };
   const imageUrl = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=720&q=78`;
 
-  const builderState = { size: "Médio", sizePrice: 24, base: "Açaí", basePrice: 0, toppings: [] };
+  const builderState = { size: "400ml", sizePrice: 24, base: "Açaí", basePrice: 0, toppings: [] };
+  function renderCup() {
+    const cup = document.querySelector("#builder-cup");
+    if (!cup) return;
+    cup.dataset.size = builderState.size;
+    cup.dataset.base = builderState.base;
+    const label = document.querySelector("#cup-label");
+    if (label) label.textContent = `${builderState.size} · ${builderState.base}`;
+    const selectedLayers = new Set(builderState.toppings.map((item) => item.layer));
+    cup.querySelectorAll(".cup-layer").forEach((layer) => {
+      const name = [...layer.classList].find((item) => item.startsWith("layer-"))?.replace("layer-", "");
+      layer.classList.toggle("is-visible", selectedLayers.has(name));
+    });
+    cup.classList.remove("is-building");
+    void cup.offsetWidth;
+    cup.classList.add("is-building");
+  }
   function updateBuilder() {
     const total = builderState.sizePrice + builderState.basePrice + builderState.toppings.reduce((sum, item) => sum + item.price, 0);
     const toppings = builderState.toppings.map((item) => item.name);
@@ -23,9 +39,10 @@
     document.querySelector("#builder-total").textContent = formatPrice(total);
     document.querySelector("#builder-summary").textContent = summary;
     const order = document.querySelector("#builder-order");
-    const message = `Oi! Quero pedir um açaí ${builderState.size.toLowerCase()} com base de ${builderState.base}${toppings.length ? ` e acompanhamentos: ${toppings.join(", ")}` : ""}. Total: ${formatPrice(total)}.`;
+    const message = `Oi! Quero pedir um copo de ${builderState.size} com base de ${builderState.base}${toppings.length ? ` e acompanhamentos: ${toppings.join(", ")}` : ""}. Total: ${formatPrice(total)}.`;
     order.href = `${whatsappBase}?text=${encodeURIComponent(message)}`;
     order.setAttribute("aria-label", `Pedir pelo WhatsApp: ${summary}, total ${formatPrice(total)}`);
+    renderCup();
   }
 
   function bindBuilder() {
@@ -55,14 +72,10 @@
       const selected = button.getAttribute("aria-pressed") !== "true";
       button.classList.toggle("is-selected", selected);
       button.setAttribute("aria-pressed", String(selected));
-      const topping = { name: button.dataset.value, price: Number(button.dataset.price) };
+      const topping = { name: button.dataset.value, layer: button.dataset.layer, price: Number(button.dataset.price) };
       builderState.toppings = selected
         ? [...builderState.toppings, topping]
         : builderState.toppings.filter((item) => item.name !== topping.name);
-      const splash = document.querySelector(".bowl-splash");
-      splash.classList.remove("is-falling");
-      void splash.offsetWidth;
-      splash.classList.add("is-falling");
       updateBuilder();
     });
   }

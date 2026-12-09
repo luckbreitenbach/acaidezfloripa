@@ -72,13 +72,12 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow eyebrow--light"><span class="eyebrow-dot"></span> Açaí de verdade, sem complicação</p>
-          <h1 id="hero-title">Açaí do <span>seu jeito.</span></h1>
+          <h1 id="hero-title">Açaí Dez! <span>Sabor que vem da fruta.</span></h1>
           <p class="hero-description">Cremoso, fresquinho e pronto pra acompanhar o seu dia.</p>
           <div class="hero-actions">
             <a class="button button--yellow magnetic" href="#monte-o-seu">Monte o seu <span aria-hidden="true">↗</span></a>
             <a class="button button--outline" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-note"><span class="leaf-icon" aria-hidden="true">✳</span> Do jeitinho que bate a vontade.</div>
         </div>
         <div class="hero-visual">
           <div class="hero-carousel" data-hero-carousel aria-label="Carrossel animado de copos da Açaí Dez">
@@ -131,45 +130,50 @@
           <p class="eyebrow">A sua mistura, as suas regras</p>
           <h2 id="builder-title">Monte o <span>seu.</span></h2>
           <p>Escolha a base, capriche nos acompanhamentos e deixe o resto com a gente.</p>
-          <div class="builder-bowl" aria-live="polite" aria-label="Prévia do seu açaí">
-            <div class="bowl-top"><span class="bowl-topping topping-one"></span><span class="bowl-topping topping-two"></span><span class="bowl-topping topping-three"></span><span class="bowl-topping topping-four"></span></div>
-            <div class="bowl-front"></div>
-            <span class="bowl-splash" aria-hidden="true"></span>
+          <div class="builder-cup" id="builder-cup" data-size="400ml" data-base="Açaí" aria-live="polite" aria-label="Prévia animada do copo sendo montado">
+            <div class="cup-toppings" aria-hidden="true">
+              <span class="cup-layer layer-creme-avela"></span>
+              <span class="cup-layer layer-granola"></span>
+              <span class="cup-layer layer-frutas"></span>
+              <span class="cup-layer layer-leite-em-po"></span>
+              <span class="cup-layer layer-pacoca"></span>
+            </div>
+            <div class="cup-fill" aria-hidden="true"></div>
+            <div class="cup-glass" aria-hidden="true"><span>Açaí<br>Dez!</span></div>
+            <div class="cup-label" id="cup-label">400ml · Açaí</div>
           </div>
-          <p class="bowl-hint">Sua combinação está ficando bonita.</p>
+          <p class="bowl-hint" id="cup-hint">Seu copo vai sendo montado conforme você escolhe.</p>
         </div>
         <div class="builder-panel reveal">
           <div class="builder-step">
             <div class="step-heading"><span class="step-number">A</span><div><h3>Escolha o tamanho</h3><p>O tamanho da sua vontade.</p></div></div>
             <div class="choice-row" data-choice-group="size">
-              <button class="choice-button" type="button" data-value="Pequeno" data-price="18" aria-pressed="false"><span>Pequeno</span><b>R$ 18</b></button>
-              <button class="choice-button is-selected" type="button" data-value="Médio" data-price="24" aria-pressed="true"><span>Médio</span><b>R$ 24</b></button>
-              <button class="choice-button" type="button" data-value="Grande" data-price="30" aria-pressed="false"><span>Grande</span><b>R$ 30</b></button>
+              <button class="choice-button" type="button" data-value="250ml" data-price="18" aria-pressed="false"><span>250ml</span><b>R$ 18</b></button>
+              <button class="choice-button is-selected" type="button" data-value="400ml" data-price="24" aria-pressed="true"><span>400ml</span><b>R$ 24</b></button>
+              <button class="choice-button" type="button" data-value="600ml" data-price="30" aria-pressed="false"><span>600ml</span><b>R$ 30</b></button>
             </div>
           </div>
           <div class="builder-step">
             <div class="step-heading"><span class="step-number">B</span><div><h3>Escolha a base</h3><p>Comece pelo seu favorito.</p></div></div>
             <div class="choice-row choice-row--base" data-choice-group="base">
+              
               <button class="choice-button is-selected" type="button" data-value="Açaí" data-price="0" aria-pressed="true">Açaí</button>
-              <button class="choice-button" type="button" data-value="Açaí com banana" data-price="2" aria-pressed="false">Açaí com banana <b>+ R$ 2</b></button>
               <button class="choice-button" type="button" data-value="Creme de cupuaçu" data-price="3" aria-pressed="false">Creme de cupuaçu <b>+ R$ 3</b></button>
+              <button class="choice-button" type="button" data-value="Smoothie" data-price="2" aria-pressed="false">Smoothie <b>+ R$ 2</b></button>
             </div>
           </div>
           <div class="builder-step">
             <div class="step-heading"><span class="step-number">C</span><div><h3>Capriche nos acompanhamentos</h3><p>Adicionais cobrados à parte.</p></div></div>
             <div class="topping-grid" data-choice-group="toppings">
-              <button class="topping-button" type="button" data-value="Granola" data-price="3" aria-pressed="false"><span>🌾</span>Granola <b>+ R$ 3</b></button>
-              <button class="topping-button" type="button" data-value="Leite em pó" data-price="3" aria-pressed="false"><span>🥛</span>Leite em pó <b>+ R$ 3</b></button>
-              <button class="topping-button" type="button" data-value="Banana" data-price="2" aria-pressed="false"><span>🍌</span>Banana <b>+ R$ 2</b></button>
-              <button class="topping-button" type="button" data-value="Morango" data-price="4" aria-pressed="false"><span>🍓</span>Morango <b>+ R$ 4</b></button>
-              <button class="topping-button" type="button" data-value="Leite condensado" data-price="3" aria-pressed="false"><span>🍯</span>Leite condensado <b>+ R$ 3</b></button>
-              <button class="topping-button" type="button" data-value="Pasta de amendoim" data-price="4" aria-pressed="false"><span>🥜</span>Pasta de amendoim <b>+ R$ 4</b></button>
-              <button class="topping-button" type="button" data-value="Paçoca" data-price="3" aria-pressed="false"><span>🥜</span>Paçoca <b>+ R$ 3</b></button>
-              <button class="topping-button" type="button" data-value="Coco" data-price="3" aria-pressed="false"><span>🥥</span>Coco <b>+ R$ 3</b></button>
+              <button class="topping-button" type="button" data-value="Creme de avelã" data-layer="creme-avela" data-price="4" aria-pressed="false"><span>🍫</span>Creme de avelã <b>+ R$ 4</b></button>
+              <button class="topping-button" type="button" data-value="Granola" data-layer="granola" data-price="3" aria-pressed="false"><span>🌾</span>Granola <b>+ R$ 3</b></button>
+              <button class="topping-button" type="button" data-value="Frutas (abacaxi, morango, banana, coco, mirtillo, pitaya)" data-layer="frutas" data-price="4" aria-pressed="false"><span>🍓</span>Frutas (abacaxi, morango, banana, coco, mirtillo, pitaya) <b>+ R$ 4</b></button>
+              <button class="topping-button" type="button" data-value="Leite em pó" data-layer="leite-em-po" data-price="3" aria-pressed="false"><span>🥛</span>Leite em pó <b>+ R$ 3</b></button>
+              <button class="topping-button" type="button" data-value="Paçoca" data-layer="pacoca" data-price="3" aria-pressed="false"><span>🥜</span>Paçoca <b>+ R$ 3</b></button>
             </div>
           </div>
           <div class="builder-total">
-            <div><span>Seu açaí</span><strong id="builder-summary">Médio · Açaí</strong></div>
+            <div><span>Seu açaí</span><strong id="builder-summary">400ml · Açaí</strong></div>
             <div class="total-price" id="builder-total" aria-live="polite">R$ 24,00</div>
           </div>
           <a class="button button--yellow button--wide" id="builder-order" href="#" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp <span aria-hidden="true">↗</span></a>
