@@ -113,32 +113,75 @@
   }
 
 
-  function setupFlavorShowcase() {
-    const flavors = {
-      "morango-banana-leite-em-po": { name: "Morango, banana & leite em pó", description: "Camadas de açaí cremoso, morango, banana e leite em pó, montadas para você sentir cada ingrediente na colherada.", image: "public/assets/acai-dez/morango-banana-leite-em-po-poster.png" },
-      "cupuacu-abacaxi": { name: "Cupuaçu & abacaxi", description: "Creme de cupuaçu com abacaxi, em uma combinação tropical, refrescante e bem cremosa.", image: "public/assets/acai-dez/cupuacu-abacaxi-poster.png" },
-      "smoothie-morango": { name: "Smoothie de morango", description: "Morango batido em um smoothie geladinho, leve e cheio de sabor de fruta.", image: "public/assets/acai-dez/smoothie-morango-poster.png" },
-      "leite-em-po-creme-de-avela": { name: "Leite em pó & creme de avelã", description: "Camadas de açaí, leite em pó e creme de avelã para quem gosta de um copo mais doce e cremoso.", image: "public/assets/acai-dez/leite-em-po-creme-de-avela-poster.png" },
-      "smoothie-manga-coco": { name: "Smoothie de manga & coco", description: "Manga e coco em um smoothie tropical, refrescante e com textura suave.", image: "public/assets/acai-dez/smoothie-manga-coco-poster.png" }
-    };
-    const image = document.querySelector("#flavor-image");
-    const name = document.querySelector("#flavor-name");
-    const description = document.querySelector("#flavor-description");
-    document.querySelectorAll("[data-flavor]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const flavor = flavors[button.dataset.flavor];
-        if (!flavor || !image || !name || !description) return;
-        image.src = flavor.image;
-        image.alt = `Copo de ${flavor.name}`;
-        name.textContent = flavor.name;
-        description.textContent = flavor.description;
-        document.querySelectorAll("[data-flavor]").forEach((item) => {
-          const active = item === button;
-          item.classList.toggle("is-active", active);
-          item.setAttribute("aria-pressed", String(active));
-        });
+  function setupHeroCarousel() {
+    const carousel = document.querySelector("[data-hero-carousel]");
+    if (!carousel) return;
+    const cups = [...carousel.querySelectorAll(".hero-cup")];
+    const videos = cups.map((cup) => cup.querySelector("video"));
+    const total = cups.length;
+    let position = 0;
+    let target = 0;
+    let frontIndex = -1;
+    let hovering = false;
+    let lastInteraction = performance.now();
+    let lastFrame = performance.now();
+    function wrappedOffset(index, currentPosition) {
+      let offset = index - currentPosition;
+      offset = ((offset + total / 2) % total + total) % total - total / 2;
+      return offset;
+    }
+    function setFront(index) {
+      if (index === frontIndex) return;
+      frontIndex = index;
+      cups.forEach((cup, cupIndex) => {
+        const video = videos[cupIndex];
+        cup.classList.toggle("is-front", cupIndex === index);
+        if (!video) return;
+        if (cupIndex === index && !prefersReducedMotion && !document.hidden) {
+          try { video.currentTime = 0; } catch (error) {}
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
       });
+    }
+    function render(now) {
+      const elapsed = Math.min(now - lastFrame, 50);
+      lastFrame = now;
+      if (!prefersReducedMotion && hovering) {
+        target += elapsed / 1900;
+        lastInteraction = now;
+      } else if (!prefersReducedMotion && now - lastInteraction > 4200) {
+        target += elapsed / 3000;
+      }
+      position += (target - position) * .065;
+      if (Math.abs(target - position) < .001) position = target;
+      const radiusX = Math.min(330, carousel.clientWidth * .42);
+      cups.forEach((cup, index) => {
+        const offset = wrappedOffset(index, position);
+        const angle = offset * (Math.PI * 2 / total);
+        const sin = Math.sin(angle);
+        const cos = Math.cos(angle);
+        const x = sin * radiusX;
+        const y = (1 - cos) * 30;
+        const z = (cos - 1) * 310;
+        const scale = .78 + cos * .44;
+        cup.style.transform = `translate(-50%, -50%) translateX(${x}px) translateY(${y}px) translateZ(${z}px) rotateY(${sin * -24}deg) scale(${scale})`;
+        cup.style.zIndex = String(30 + Math.round(cos * 10));
+        cup.style.opacity = String(.42 + ((cos + 1) / 2) * .58);
+        cup.style.filter = `saturate(${.82 + ((cos + 1) / 2) * .18}) brightness(${.86 + ((cos + 1) / 2) * .14})`;
+      });
+      setFront(((Math.round(position) % total) + total) % total);
+      window.requestAnimationFrame(render);
+    }
+    carousel.addEventListener("pointerenter", () => { hovering = true; lastInteraction = performance.now(); });
+    carousel.addEventListener("pointerleave", () => { hovering = false; target = Math.round(target); lastInteraction = performance.now(); });
+    carousel.addEventListener("pointerdown", () => { hovering = true; lastInteraction = performance.now(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) videos.forEach((video) => video && video.pause());
+      else if (frontIndex >= 0 && videos[frontIndex] && !prefersReducedMotion) videos[frontIndex].play().catch(() => {});
     });
+    window.requestAnimationFrame(render);
   }
 
   function setupAnimations() {
@@ -153,7 +196,7 @@
       }
       const heroTimeline = window.gsap.timeline({ delay: .12 });
       heroTimeline.to(".hero-copy > *", { y: 0, opacity: 1, duration: .65, stagger: .1, ease: "power3.out" })
-        .to(".flavor-showcase", { opacity: 1, scale: 1, duration: .9, ease: "back.out(1.5)" }, "-=.55");
+        .to(".hero-carousel", { opacity: 1, scale: 1, duration: .9, ease: "back.out(1.5)" }, "-=.55");
       window.gsap.utils.toArray(".reveal").forEach((element) => {
         window.gsap.to(element, {
           y: 0, opacity: 1, duration: .7, ease: "power2.out",
@@ -177,7 +220,7 @@
     setupNavigation();
     setupContactForm();
     setupWhatsAppLinks();
-    setupFlavorShowcase();
+    setupHeroCarousel();
     setupAnimations();
     window.setTimeout(() => preloader.classList.add("is-hidden"), prefersReducedMotion ? 0 : 650);
     window.setTimeout(() => preloader.remove(), prefersReducedMotion ? 350 : 1200);

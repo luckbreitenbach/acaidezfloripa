@@ -431,21 +431,8 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 @media (max-width: 640px) { .hero-cup { width: min(366px, 81.6vw); } }
 
 
-/* Sabores estáticos: um copo de cada vez, sem carrossel animado. */
-.hero { min-height: unset; }
-.hero-grid { min-height: 0; grid-template-columns: .85fr 1.15fr; }
-.hero-visual { width: min(760px, 100%); }
-.flavor-showcase { text-align: center; }
-.flavor-showcase__visual { margin: 0; }
-.flavor-showcase__visual img { display: block; width: min(560px, 92vw); aspect-ratio: 1.04; margin: 0 auto; object-fit: contain; filter: drop-shadow(0 28px 28px rgba(18,5,35,.34)); }
-.flavor-showcase__copy { max-width: 560px; margin: -18px auto 18px; color: #fff; }
-.flavor-showcase__size { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #FFD84D; color: #2A1245; font-size: .78rem; font-weight: 900; }
-.flavor-showcase__copy h2 { margin: 12px 0 8px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; }
-.flavor-showcase__copy p { margin: 0; color: rgba(255,255,255,.82); font-size: 1rem; }
-.flavor-showcase__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.flavor-button { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 9px 13px; background: rgba(255,255,255,.08); color: #fff; font: inherit; font-size: .82rem; font-weight: 800; cursor: pointer; }
-.flavor-button.is-active { background: #FFD84D; border-color: #FFD84D; color: #2A1245; }
+
+/* Catálogo: copos separados, um card por sabor. */
 .flavor-grid { align-items: stretch; }
 .flavor-card__image { aspect-ratio: 1.04; background: linear-gradient(135deg, #F6EAFB, #E7D5F6); }
 .flavor-card__image img { object-fit: contain; padding: 12px; }
-@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
