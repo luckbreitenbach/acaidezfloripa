@@ -542,3 +542,6 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .builder-cup[data-size="250ml"] .cup-fruit-top { bottom: 340px; }
 .builder-cup[data-size="600ml"] .cup-fruit-top { bottom: 404px; }
 .cup-label { z-index: 6; bottom: 14px; }
+
+.cup-toppings.is-hidden { display:none; }
+.topping-button:disabled { opacity:.35; cursor:not-allowed; }

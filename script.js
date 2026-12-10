@@ -23,15 +23,18 @@
     cup.dataset.base = builderState.base;
     const label = document.querySelector("#cup-label");
     if (label) label.textContent = `${builderState.size} · ${builderState.base}`;
+    const readyCombos = ["creme-avela", "granola", "abacaxi", "morango"];
+    const exactCombo = builderState.base === "Açaí" && builderState.toppings.length === 1 && readyCombos.includes(builderState.toppings[0].layer) ? builderState.toppings[0].layer : null;
     const basePhoto = document.querySelector("#cup-base-photo");
     if (basePhoto) {
       const baseSlug = builderState.base === "Creme de cupuaçu" ? "cena-base-cupuacu" : builderState.base === "Smoothie" ? "cena-base-smoothie" : "cena-base-acai";
-      const src = `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
+      const src = exactCombo ? `public/assets/acai-dez/montagem/combinacoes/acai-${exactCombo}.jpg` : `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
       if (!basePhoto.src.endsWith(src)) basePhoto.src = src;
     }
+    document.querySelector(".cup-toppings")?.classList.toggle("is-hidden", Boolean(exactCombo));
     document.querySelectorAll(".cup-fruit-top").forEach((top) => {
       const fruit = [...top.classList].find((item) => item.startsWith("fruit-top-"))?.replace("fruit-top-", "");
-      top.classList.toggle("is-visible", builderState.toppings.some((item) => item.layer === fruit));
+      top.classList.toggle("is-visible", !exactCombo && builderState.toppings.some((item) => item.layer === fruit));
     });
     const selectedLayers = new Set(builderState.toppings.map((item) => item.layer));
     const orderedLayers = builderState.toppings.map((item) => item.layer);
@@ -74,6 +77,15 @@
         } else {
           builderState.base = button.dataset.value;
           builderState.basePrice = Number(button.dataset.price);
+          const fruits = ["abacaxi", "morango", "banana", "coco", "mirtillo", "pitaya"];
+          if (builderState.base === "Smoothie") builderState.toppings = builderState.toppings.filter((item) => fruits.includes(item.layer));
+          document.querySelectorAll(".topping-button").forEach((item) => {
+            const allowed = builderState.base !== "Smoothie" || fruits.includes(item.dataset.layer);
+            const selected = builderState.toppings.some((topping) => topping.layer === item.dataset.layer);
+            item.disabled = !allowed;
+            item.classList.toggle("is-selected", selected);
+            item.setAttribute("aria-pressed", String(selected));
+          });
         }
         updateBuilder();
       });
@@ -83,6 +95,7 @@
       const button = event.target.closest("button[data-value]");
       if (!button) return;
       const selected = button.getAttribute("aria-pressed") !== "true";
+      if (selected && builderState.toppings.length >= 2) return;
       button.classList.toggle("is-selected", selected);
       button.setAttribute("aria-pressed", String(selected));
       const topping = { name: button.dataset.value, layer: button.dataset.layer, price: Number(button.dataset.price) };
