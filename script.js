@@ -23,7 +23,7 @@
     cup.dataset.base = builderState.base;
     const label = document.querySelector("#cup-label");
     if (label) label.textContent = `${builderState.size} · ${builderState.base}`;
-    const readyCombos = { "Açaí": ["creme-avela", "granola", "abacaxi", "morango", "banana", "coco", "mirtillo", "pitaya", "leite-em-po", "pacoca"], "Creme de cupuaçu": ["creme-avela", "granola", "abacaxi", "morango", "banana", "coco"], "Smoothie": [] };
+    const readyCombos = { "Açaí": ["creme-avela", "granola", "abacaxi", "morango", "banana", "coco", "mirtillo", "pitaya", "leite-em-po", "pacoca"], "Creme de cupuaçu": ["creme-avela", "granola", "abacaxi", "morango", "banana", "coco", "mirtillo", "pitaya", "leite-em-po", "pacoca"], "Smoothie": [] };
     const exactCombo = builderState.toppings.length === 1 && readyCombos[builderState.base]?.includes(builderState.toppings[0].layer) ? builderState.toppings[0].layer : null;
     const basePhoto = document.querySelector("#cup-base-photo");
     if (basePhoto) {
