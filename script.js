@@ -23,7 +23,7 @@
     cup.dataset.base = builderState.base;
     const label = document.querySelector("#cup-label");
     if (label) label.textContent = `${builderState.size} · ${builderState.base}`;
-    const readyCombos = ["creme-avela", "granola", "abacaxi", "morango"];
+    const readyCombos = ["creme-avela", "granola", "abacaxi", "morango", "banana", "coco", "mirtillo", "pitaya"];
     const exactCombo = builderState.base === "Açaí" && builderState.toppings.length === 1 && readyCombos.includes(builderState.toppings[0].layer) ? builderState.toppings[0].layer : null;
     const basePhoto = document.querySelector("#cup-base-photo");
     if (basePhoto) {
