@@ -23,12 +23,12 @@
     cup.dataset.base = builderState.base;
     const label = document.querySelector("#cup-label");
     if (label) label.textContent = `${builderState.size} · ${builderState.base}`;
-    const readyCombos = ["creme-avela", "granola", "abacaxi", "morango", "banana", "coco", "mirtillo", "pitaya"];
-    const exactCombo = builderState.base === "Açaí" && builderState.toppings.length === 1 && readyCombos.includes(builderState.toppings[0].layer) ? builderState.toppings[0].layer : null;
+    const readyCombos = { "Açaí": ["creme-avela", "granola", "abacaxi", "morango", "banana", "coco", "mirtillo", "pitaya", "leite-em-po", "pacoca"], "Creme de cupuaçu": ["creme-avela", "granola"], "Smoothie": [] };
+    const exactCombo = builderState.toppings.length === 1 && readyCombos[builderState.base]?.includes(builderState.toppings[0].layer) ? builderState.toppings[0].layer : null;
     const basePhoto = document.querySelector("#cup-base-photo");
     if (basePhoto) {
       const baseSlug = builderState.base === "Creme de cupuaçu" ? "cena-base-cupuacu" : builderState.base === "Smoothie" ? "cena-base-smoothie" : "cena-base-acai";
-      const src = exactCombo ? `public/assets/acai-dez/montagem/combinacoes/acai-${exactCombo}.jpg` : `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
+      const src = exactCombo ? `public/assets/acai-dez/montagem/combinacoes/${builderState.base === "Creme de cupuaçu" ? "cupuacu" : builderState.base === "Smoothie" ? "smoothie" : "acai"}-${exactCombo}.jpg` : `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
       if (!basePhoto.src.endsWith(src)) basePhoto.src = src;
     }
     document.querySelector(".cup-toppings")?.classList.toggle("is-hidden", Boolean(exactCombo));
