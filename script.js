@@ -25,7 +25,7 @@
     if (label) label.textContent = `${builderState.size} · ${builderState.base}`;
     const basePhoto = document.querySelector("#cup-base-photo");
     if (basePhoto) {
-      const baseSlug = builderState.base === "Creme de cupuaçu" ? "base-cupuacu" : builderState.base === "Smoothie" ? "base-smoothie" : "base-acai";
+      const baseSlug = builderState.base === "Creme de cupuaçu" ? "cena-base-cupuacu" : builderState.base === "Smoothie" ? "cena-base-smoothie" : "cena-base-acai";
       const src = `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
       if (!basePhoto.src.endsWith(src)) basePhoto.src = src;
     }
