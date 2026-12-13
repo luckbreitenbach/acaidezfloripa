@@ -545,3 +545,19 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 
 .cup-toppings.is-hidden { display:none; }
 .topping-button:disabled { opacity:.35; cursor:not-allowed; }
+
+/* Tamanho escolhido não altera o copo visual: imagem inteira e igual em 250ml, 400ml e 600ml. */
+.builder-cup { background: #fff; }
+.cup-base-photo,
+.builder-cup[data-size="250ml"] .cup-base-photo,
+.builder-cup[data-size="400ml"] .cup-base-photo,
+.builder-cup[data-size="600ml"] .cup-base-photo {
+  left: 0;
+  bottom: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  transition: none;
+}
