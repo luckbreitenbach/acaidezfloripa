@@ -591,3 +591,8 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .hero-cup img { object-fit: cover; opacity: .9; }
 .hero-cup { overflow: visible; border-radius: 0; }
 .hero-cup img { object-fit: contain; opacity: .9; }
+
+/* Por que Açaí Dez!: 10 motivos em duas fileiras. */
+.reason-grid { grid-template-columns: repeat(5, 1fr); }
+.reason-card:last-child { grid-column: auto; }
+@media (max-width: 900px) { .reason-grid { grid-template-columns: repeat(2, 1fr); } }
