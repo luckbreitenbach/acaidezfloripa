@@ -596,3 +596,9 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .reason-grid { grid-template-columns: repeat(5, 1fr); }
 .reason-card:last-child { grid-column: auto; }
 @media (max-width: 900px) { .reason-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* Motivos: foto profissional translúcida, emoji e só o título. */
+.reason-card { overflow: hidden; padding: 0 0 18px; text-align: center; }
+.reason-photo { display: block; width: 100%; aspect-ratio: 1.8; object-fit: cover; opacity: .82; }
+.reason-card .reason-icon { margin: -24px auto 10px; position: relative; background: #fff; box-shadow: 0 8px 20px rgba(42,18,69,.18); }
+.reason-card h3 { margin: 0; padding: 0 12px; }
