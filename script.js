@@ -179,8 +179,8 @@
         const video = videos[cupIndex];
         cup.classList.toggle("is-front", cupIndex === index);
         if (!video) return;
-        if (cupIndex === index && !prefersReducedMotion && !document.hidden) {
-          try { video.currentTime = 0; } catch (error) {}
+        if (!prefersReducedMotion && !document.hidden) {
+          video.playbackRate = 1;
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -210,8 +210,8 @@
         const scale = .78 + cos * .44;
         cup.style.transform = `translate(-50%, -50%) translateX(${x}px) translateY(${y}px) translateZ(${z}px) rotateY(${sin * -24}deg) scale(${scale})`;
         cup.style.zIndex = String(30 + Math.round(cos * 10));
-        cup.style.opacity = String(.42 + ((cos + 1) / 2) * .58);
-        cup.style.filter = `saturate(${.82 + ((cos + 1) / 2) * .18}) brightness(${.86 + ((cos + 1) / 2) * .14})`;
+        cup.style.opacity = ".9";
+        cup.style.filter = "saturate(1) brightness(1)";
       });
       setFront(((Math.round(position) % total) + total) % total);
       window.requestAnimationFrame(render);
@@ -221,7 +221,7 @@
     carousel.addEventListener("pointerdown", () => { hovering = true; lastInteraction = performance.now(); });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) videos.forEach((video) => video && video.pause());
-      else if (frontIndex >= 0 && videos[frontIndex] && !prefersReducedMotion) videos[frontIndex].play().catch(() => {});
+      else if (!prefersReducedMotion) videos.forEach((video) => video && video.play().catch(() => {}));
     });
     window.requestAnimationFrame(render);
   }
