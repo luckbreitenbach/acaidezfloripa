@@ -31,7 +31,7 @@
     const basePhoto = document.querySelector("#cup-base-photo");
     if (basePhoto) {
       const baseSlug = builderState.base === "Creme de cupuaçu" ? "cena-base-cupuacu" : builderState.base === "Smoothie" ? "cena-base-smoothie" : "cena-base-acai";
-      const src = exactCombo ? `public/assets/acai-dez/montagem/combinacoes/${builderState.base === "Creme de cupuaçu" ? "cupuacu" : builderState.base === "Smoothie" ? "smoothie" : "acai"}-${exactCombo}.jpg?v=20261212-2` : `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
+      const src = exactCombo ? `public/assets/acai-dez/montagem/combinacoes/${builderState.base === "Creme de cupuaçu" ? "cupuacu" : builderState.base === "Smoothie" ? "smoothie" : "acai"}-${exactCombo}.jpg?v=20261214-1` : `public/assets/acai-dez/montagem/${baseSlug}.jpg`;
       if (!basePhoto.src.endsWith(src)) basePhoto.src = src;
     }
     document.querySelector(".cup-toppings")?.classList.toggle("is-hidden", Boolean(exactCombo));
