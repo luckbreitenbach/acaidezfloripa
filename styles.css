@@ -611,3 +611,9 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .hero-cup.is-front .hero-explosion { opacity: 1; }
 .hero-cup.is-front img { opacity: 0; }
 .hero-cup img { transition: opacity .35s ease; }
+
+/* Hero: copos 15% menores para caberem inteiros no quadro do carrossel. */
+.hero-cup { width: min(477px, 65vw); }
+@media (max-width: 1100px) { .hero-cup { width: min(405px, 63.6vw); } }
+@media (max-width: 900px) { .hero-cup { width: min(361px, 66.5vw); } }
+@media (max-width: 640px) { .hero-cup { width: min(311px, 69.4vw); } }
