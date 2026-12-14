@@ -96,7 +96,7 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .marquee-track { display: flex; width: max-content; animation: marquee 65s linear infinite; }
 .marquee-track span { display: flex; align-items: center; gap: 25px; padding-right: 25px; font: 800 1.1rem var(--font-display); white-space: nowrap; }
 .marquee-track i { color: var(--roxo-acai); font-style: normal; font-size: .85rem; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee { to { transform: translateX(-25%); } }
 
 .builder { padding: clamp(74px, 9vw, 130px) 0; }
 .builder-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: start; gap: clamp(42px, 8vw, 120px); }
