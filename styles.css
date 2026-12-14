@@ -93,7 +93,7 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .hero-orb--two { width: 730px; height: 730px; top: 2%; right: -32%; }
 .hero-bottom { display: flex; justify-content: space-between; color: #CEB8DF; font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .marquee { overflow: hidden; padding: 16px 0; color: var(--texto); background: var(--amarelo-acao); }
-.marquee-track { display: flex; width: max-content; animation: marquee 29s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: marquee 65s linear infinite; }
 .marquee-track span { display: flex; align-items: center; gap: 25px; padding-right: 25px; font: 800 1.1rem var(--font-display); white-space: nowrap; }
 .marquee-track i { color: var(--roxo-acai); font-style: normal; font-size: .85rem; }
 @keyframes marquee { to { transform: translateX(-50%); } }
