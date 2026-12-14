@@ -179,7 +179,8 @@
         const video = videos[cupIndex];
         cup.classList.toggle("is-front", cupIndex === index);
         if (!video) return;
-        if (!prefersReducedMotion && !document.hidden) {
+        if (cupIndex === index && !prefersReducedMotion && !document.hidden) {
+          video.currentTime = 0;
           video.playbackRate = 1;
           video.play().catch(() => {});
         } else {
