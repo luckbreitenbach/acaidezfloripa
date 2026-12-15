@@ -632,3 +632,9 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 /* Hero variação 2 aprovada: explosão realista maior, sem copo estático atrás, sem quadro. */
 .hero-cup .hero-explosion { inset: -38% -42%; width: 184%; height: 176%; object-fit: contain; -webkit-mask-image: none; mask-image: none; }
 .hero-cup.is-front img { opacity: 0; }
+
+/* Hero: copos 20% menores (variação 2 aprovada). */
+.hero-cup { width: min(382px, 52vw); }
+@media (max-width: 1100px) { .hero-cup { width: min(324px, 50.9vw); } }
+@media (max-width: 900px) { .hero-cup { width: min(289px, 53.2vw); } }
+@media (max-width: 640px) { .hero-cup { width: min(249px, 55.5vw); } }
