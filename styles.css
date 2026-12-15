@@ -644,3 +644,6 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 @media (max-width: 1100px) { .hero-cup { width: min(275px, 43.3vw); } }
 @media (max-width: 900px) { .hero-cup { width: min(246px, 45.2vw); } }
 @media (max-width: 640px) { .hero-cup { width: min(212px, 47.2vw); } }
+
+/* Hero: copo em destaque 15% menor. */
+.hero-cup .hero-explosion { inset: -30% -33%; width: 156%; height: 150%; }
