@@ -628,3 +628,7 @@ h2 span, h1 span { color: var(--roxo-vivo); }
   -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 55%, transparent 78%);
   mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 55%, transparent 78%);
 }
+
+/* Hero variação 2 aprovada: explosão realista maior, sem copo estático atrás, sem quadro. */
+.hero-cup .hero-explosion { inset: -38% -42%; width: 184%; height: 176%; object-fit: contain; -webkit-mask-image: none; mask-image: none; }
+.hero-cup.is-front img { opacity: 0; }

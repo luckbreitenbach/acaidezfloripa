@@ -195,7 +195,7 @@
         target += elapsed / 1900;
         lastInteraction = now;
       } else if (!prefersReducedMotion && now - lastInteraction > 4200) {
-        target += elapsed / 3000;
+        target += elapsed / 8000;
       }
       position += (target - position) * .065;
       if (Math.abs(target - position) < .001) position = target;
