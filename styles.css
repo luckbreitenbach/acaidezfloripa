@@ -668,3 +668,13 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 /* Footer: copo cartoon em espaço livre, sem cobrir texto. */
 .footer-cup-cartoon { left: auto; right: 18px; bottom: 54px; width: 150px; opacity: .96; }
 @media (max-width: 900px) { .footer-cup-cartoon { width: 110px; right: 8px; bottom: 70px; opacity: .55; } }
+
+/* Footer: espaço reservado para o copo, fora da área de texto. */
+@media (min-width: 901px) {
+  .footer-main { padding-right: 200px; }
+  .footer-cup-cartoon { right: 24px; bottom: 64px; width: 165px; }
+}
+@media (max-width: 900px) {
+  .footer-main { padding-bottom: 190px; }
+  .footer-cup-cartoon { right: 18px; bottom: 58px; width: 120px; opacity: 1; }
+}
