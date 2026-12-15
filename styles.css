@@ -657,3 +657,10 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 
 .whatsapp-float { background: #25D366; }
 .whatsapp-float svg { display: block; }
+
+/* Footer: copo cartoon sem fundo no canto inferior esquerdo, fundo escrito AÇAÍ DEZ!. */
+.site-footer { position: relative; overflow: hidden; }
+.site-footer:before { content: "AÇAÍ DEZ!  AÇAÍ DEZ!  AÇAÍ DEZ!  AÇAÍ DEZ!  AÇAÍ DEZ!  AÇAÍ DEZ!  AÇAÍ DEZ!  AÇAÍ DEZ!  AÇAÍ DEZ!  AÇAÍ DEZ!"; position: absolute; inset: -30px; font-family: "Baloo 2", sans-serif; font-size: 84px; font-weight: 800; color: rgba(255,255,255,.06); line-height: 1.4; transform: rotate(-8deg); pointer-events: none; }
+.footer-cup-cartoon { position: absolute; left: 10px; bottom: 0; width: 190px; max-width: 34vw; z-index: 1; pointer-events: none; }
+.footer-main, .footer-bottom { position: relative; z-index: 2; }
+@media (max-width: 640px) { .footer-cup-cartoon { width: 130px; opacity: .9; } }
