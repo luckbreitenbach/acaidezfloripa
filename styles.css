@@ -664,3 +664,7 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 .footer-cup-cartoon { position: absolute; left: 10px; bottom: 0; width: 190px; max-width: 34vw; z-index: 1; pointer-events: none; }
 .footer-main, .footer-bottom { position: relative; z-index: 2; }
 @media (max-width: 640px) { .footer-cup-cartoon { width: 130px; opacity: .9; } }
+
+/* Footer: copo cartoon em espaço livre, sem cobrir texto. */
+.footer-cup-cartoon { left: auto; right: 18px; bottom: 54px; width: 150px; opacity: .96; }
+@media (max-width: 900px) { .footer-cup-cartoon { width: 110px; right: 8px; bottom: 70px; opacity: .55; } }
