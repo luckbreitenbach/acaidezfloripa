@@ -638,3 +638,9 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 @media (max-width: 1100px) { .hero-cup { width: min(324px, 50.9vw); } }
 @media (max-width: 900px) { .hero-cup { width: min(289px, 53.2vw); } }
 @media (max-width: 640px) { .hero-cup { width: min(249px, 55.5vw); } }
+
+/* Hero: copos mais 15% menores. */
+.hero-cup { width: min(325px, 44.2vw); }
+@media (max-width: 1100px) { .hero-cup { width: min(275px, 43.3vw); } }
+@media (max-width: 900px) { .hero-cup { width: min(246px, 45.2vw); } }
+@media (max-width: 640px) { .hero-cup { width: min(212px, 47.2vw); } }
