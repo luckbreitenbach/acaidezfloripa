@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214-15">
+  <link rel="stylesheet" href="styles.css?v=20261215-1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="script.js?v=20261214-12" defer></script>
+  <script src="script.js?v=20261215-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -185,8 +185,9 @@
             <div><span>Seu açaí</span><strong id="builder-summary">400ml · Açaí</strong></div>
             <div class="total-price" id="builder-total" aria-live="polite">R$ 24,00</div>
           </div>
+          <button class="button button--purple button--wide" id="builder-confirm" type="button">Confirmar meu pedido</button>
           <a class="button button--yellow button--wide" id="builder-order" href="#" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp <span aria-hidden="true">↗</span></a>
-          <p class="order-note">O pedido abre no WhatsApp para você confirmar com a loja.</p>
+          <p class="order-note" id="builder-confirm-note" aria-live="polite">Confira seu copo e confirme antes de pedir pelo WhatsApp.</p>
         </div>
       </div>
     </section>
@@ -203,7 +204,7 @@
             <div class="menu-card__body">
               <div class="menu-card__top"><h3>Morango, banana & leite em pó</h3></div>
               <p>Camadas de açaí cremoso, morango, banana e leite em pó, montadas para você sentir cada ingrediente na colherada.</p>
-              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span><a class="button button--yellow flavor-order" data-flavor="Morango, banana & leite em pó" href="#" target="_blank" rel="noopener noreferrer">Pedir esse</a></div>
             </div>
           </article>
           <article class="menu-card flavor-card">
@@ -211,7 +212,7 @@
             <div class="menu-card__body">
               <div class="menu-card__top"><h3>Cupuaçu & abacaxi</h3></div>
               <p>Creme de cupuaçu com abacaxi, em uma combinação tropical, refrescante e bem cremosa.</p>
-              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span><a class="button button--yellow flavor-order" data-flavor="Cupuaçu & abacaxi" href="#" target="_blank" rel="noopener noreferrer">Pedir esse</a></div>
             </div>
           </article>
           <article class="menu-card flavor-card">
@@ -219,7 +220,7 @@
             <div class="menu-card__body">
               <div class="menu-card__top"><h3>Smoothie de morango</h3></div>
               <p>Morango batido em um smoothie geladinho, leve e cheio de sabor de fruta.</p>
-              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span><a class="button button--yellow flavor-order" data-flavor="Smoothie de morango" href="#" target="_blank" rel="noopener noreferrer">Pedir esse</a></div>
             </div>
           </article>
           <article class="menu-card flavor-card">
@@ -227,7 +228,7 @@
             <div class="menu-card__body">
               <div class="menu-card__top"><h3>Leite em pó & creme de avelã</h3></div>
               <p>Camadas de açaí, leite em pó e creme de avelã para quem gosta de um copo mais doce e cremoso.</p>
-              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span><a class="button button--yellow flavor-order" data-flavor="Leite em pó & creme de avelã" href="#" target="_blank" rel="noopener noreferrer">Pedir esse</a></div>
             </div>
           </article>
           <article class="menu-card flavor-card">
@@ -235,7 +236,7 @@
             <div class="menu-card__body">
               <div class="menu-card__top"><h3>Smoothie de manga & coco</h3></div>
               <p>Manga e coco em um smoothie tropical, refrescante e com textura suave.</p>
-              <div class="menu-card__footer"><span>Copo de 400 ml</span></div>
+              <div class="menu-card__footer"><span>Copo de 400 ml</span><a class="button button--yellow flavor-order" data-flavor="Smoothie de manga & coco" href="#" target="_blank" rel="noopener noreferrer">Pedir esse</a></div>
             </div>
           </article>
         </div>

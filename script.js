@@ -61,6 +61,10 @@
     const message = `Oi! Quero pedir um copo de ${builderState.size} com base de ${builderState.base}${toppings.length ? ` e acompanhamentos: ${toppings.join(", ")}` : ""}. Total: ${formatPrice(total)}.`;
     order.href = `${whatsappBase}?text=${encodeURIComponent(message)}`;
     order.setAttribute("aria-label", `Pedir pelo WhatsApp: ${summary}, total ${formatPrice(total)}`);
+    const confirmBtn = document.querySelector("#builder-confirm");
+    if (confirmBtn) { confirmBtn.classList.remove("is-confirmed"); confirmBtn.textContent = "Confirmar meu pedido"; }
+    const confirmNote = document.querySelector("#builder-confirm-note");
+    if (confirmNote) confirmNote.textContent = "Confira seu copo e confirme antes de pedir pelo WhatsApp.";
     renderCup();
   }
 
@@ -272,3 +276,19 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
+
+  document.querySelector("#builder-confirm")?.addEventListener("click", () => {
+    const btn = document.querySelector("#builder-confirm");
+    const summary = document.querySelector("#builder-summary")?.textContent || "";
+    const total = document.querySelector("#builder-total")?.textContent || "";
+    btn.classList.add("is-confirmed");
+    btn.textContent = "Pedido confirmado ✓";
+    const note = document.querySelector("#builder-confirm-note");
+    if (note) note.textContent = `Confirmado: ${summary} · ${total}. Agora é só pedir pelo WhatsApp.`;
+    document.querySelector("#builder-order")?.focus();
+  });
+  document.querySelectorAll(".flavor-order").forEach((link) => {
+    const flavor = link.dataset.flavor;
+    link.href = `${whatsappBase}?text=${encodeURIComponent(`Oi! Quero pedir o copo de 400 ml de ${flavor}.`)}`;
+    link.setAttribute("aria-label", `Pedir esse: ${flavor}, copo de 400 ml, pelo WhatsApp`);
+  });
