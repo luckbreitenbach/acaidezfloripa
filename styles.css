@@ -654,3 +654,6 @@ h2 span, h1 span { color: var(--roxo-vivo); }
 #builder-confirm.is-confirmed { background: #16a34a; }
 .flavor-order { padding: 10px 18px; font-size: .95rem; }
 .menu-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.whatsapp-float { background: #25D366; }
+.whatsapp-float svg { display: block; }
